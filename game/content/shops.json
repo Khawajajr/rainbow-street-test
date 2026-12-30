@@ -1,0 +1,78 @@
+{
+  "bakery": {
+    "name": "Rima's Bakery",
+    "ar": "مخبز ريما",
+    "owner": "rima-baker",
+    "guest": "leen-student",
+    "review": [
+      5,
+      "I came for one ma'amoul. I left with a tray and a new aunt."
+    ],
+    "name_owner": "Rima"
+  },
+  "coffee": {
+    "name": "VLK Coffee",
+    "ar": "ڤي إل كيه للقهوة",
+    "owner": "yazan-coffee-seller",
+    "guest": "omar-student",
+    "review": [
+      4,
+      "He forgot my name. He did not forget my sugar."
+    ],
+    "name_owner": "Yazan",
+    "guests": [
+      "omar-student",
+      "leen-student"
+    ]
+  },
+  "veg": {
+    "name": "Abu Mahmoud's Vegetables",
+    "ar": "خضار أبو محمود",
+    "owner": "abu-mahmoud-vegetables",
+    "guest": "abu-samer-bus-driver",
+    "review": [
+      5,
+      "Asked for one kilo. Tasted half a kilo first."
+    ],
+    "name_owner": "Abu Mahmoud"
+  },
+  "market": {
+    "name": "Faris Mini Market",
+    "ar": "ميني ماركت فارس",
+    "owner": "faris-cashier",
+    "guest": "hamzeh",
+    "review": [
+      3,
+      "No change, so he gave me gum. I own a lot of gum now."
+    ],
+    "name_owner": "Faris"
+  },
+  "jackets": {
+    "name": "Dana's Stall",
+    "ar": "بسطة دانا",
+    "owner": "dana",
+    "guest": "salem",
+    "review": [
+      5,
+      "My jacket has more history than I do."
+    ],
+    "name_owner": "Dana"
+  },
+  "falafel": {
+    "name": "Abu Fadi's Falafel",
+    "ar": "مطعم أبو فادي",
+    "owner": "abu-samer-bus-driver",
+    "name_owner": "Abu Fadi",
+    "guest": "hamzeh",
+    "review": [
+      5,
+      "His twin drives the bus. Same moustache, better hummus."
+    ]
+  },
+  "home": {
+    "name": "Um Khaled's house",
+    "ar": "بيت أم خالد",
+    "owner": "um-khaled",
+    "name_owner": "Um Khaled"
+  }
+}
