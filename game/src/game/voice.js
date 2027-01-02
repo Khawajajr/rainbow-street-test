@@ -10,16 +10,20 @@ import local from '../../content/voice-lines.json';
 import gang from '../../content/gang-lines.json';
 import opening from '../../content/opening-lines.json';
 import arrival from '../../content/story-lines.json';
+import papers from '../../content/papers-lines.json';
+import alive from '../../content/alive-lines.json';
+import office from '../../content/civil-lines.json';
+import south from '../../content/south-lines.json';
 import cast from '../../content/voice-cast.json';
 import { hero } from '../ui/hero.js';
 
-const lines = [...local, ...gang, ...opening, ...arrival];
+const lines = [...local, ...gang, ...opening, ...arrival, ...papers, ...alive, ...office, ...south];
 const base = `${import.meta.env.VITE_DATA ?? import.meta.env.BASE_URL}voice/`;
 const spoken = new Map(), street = {}, clips = new Map();
 for (const l of lines) {
   for (const use of l.use) {
     if (use === 'mission' || use === 'tip') { const k = `${l.who}|${l.en}`; spoken.set(k, [...(spoken.get(k) ?? []), l]); }
-    else (street[l.who] ??= {})[use] = l;
+    else ((street[l.who] ??= {})[use] = l), (street[l.who][l.id] = l);
   }
 }
 let made = null, turn = 0, playing = [], quietUntil = 0;
@@ -87,6 +91,7 @@ export const voice = {
       await p.done;
     }
   },
+  length(who, en) { return list.then(() => (ready() ? Promise.all((spoken.get(`${who}|${en}`) ?? []).map(clip)) : [])).then((l) => l.reduce((s, b) => s + (b?.duration ?? 0), 0)).catch(() => 0); }, // seconds of a mission line, 0: nothing recorded
   load(l, who) { list.then(() => ready() && clip({ ...l, who })).catch(() => {}); }, // so that it starts at once later
   line(l, who) {
     voice.stop(); const mine = turn; let p = null, over = false;

@@ -7,12 +7,14 @@ import { voice } from '../game/voice.js';
 import { wallet } from '../game/wallet.js';
 import words from '../../content/gang-lines.json';
 import local from '../../content/voice-lines.json';
-import { MORE, choices, answer } from '../story/more.js';
+import { MORE, choices, answer, readTime, timer } from '../story/more.js';
+import { roomLook } from './look.js';
 import opening from '../../content/opening-lines.json';
 import arrival from '../../content/story-lines.json';
+import papers from '../../content/papers-lines.json';
 
 export const NAMES = { 'abu-sakhra': 'Abu Sakhra', 'nos-dinar': 'Half Dinar', doctor: 'The Doctor', kilo: 'Kilo', 'thug-a': "Kilo's man", 'thug-b': "Kilo's man", raneem: 'Raneem', 'abu-laith': 'Abu Laith', 'rima-baker': 'Rima', 'um-khaled': 'Um Khaled' };
-const LINE = Object.fromEntries([...local, ...opening, ...arrival, ...words].map((l) => [l.id.replace(/^gang-/, ''), l]));
+const LINE = Object.fromEntries([...local, ...opening, ...arrival, ...papers, ...words].map((l) => [l.id.replace(/^gang-/, ''), l]));
 class Stop extends Error {} class Fail extends Error {}
 
 export function makeKit(w, people, fight, more) {
@@ -71,9 +73,11 @@ export function makeKit(w, people, fight, more) {
       // someone speaks. answers: what you can say; gives back which one was picked
       async talk(id, answers = ['Continue'], who = null) {
         const l = LINE[id]; if (!l) throw new Error(`no line ${id}`); let pick = null; const p = who ?? people.list.find((q) => q.model === l.who && !q.down && !q.hide); if (p && !p.seated) { p.go(null); p.look(pos.x, pos.z); } if (p) p.base = 'talk';
-        if (p && !w.ride && !w.hold) { const f = Math.atan2(p.x - pos.x, p.z - pos.z); w.place(pos.x, pos.z, f); w.look(f + (w.rooms?.at(pos.x, pos.z) ? 0.5 : 0.62), 0.1, 2.7); } // look past the player at whoever speaks
-        const name = l.by ? NAMES[l.by] : p?.title ?? NAMES[l.who], more = MORE[id]; voice.say(l.who, l.en); hud.say({ name, ar: voice.ar(l.who, l.en) ?? l.ar, text: l.en, answers: more ? choices(id, (i) => { pick = i; }) : answers.map((t, i) => [t, () => { pick = i; }]) });
-        try { await until(() => { if (p && !p.seated && !p.down) p.look(pos.x, pos.z); return pick !== null; }); if (more) await answer(id, pick, name, until); } finally { if (p) p.base = p.rest ?? 'idle'; if (job === j) { voice.stop(); hud.quiet(); } } return pick;
+        if (p && !w.ride && !w.hold) { const f = Math.atan2(p.x - pos.x, p.z - pos.z); w.place(pos.x, pos.z, f); roomLook(w, f, w.rooms?.at(pos.x, pos.z) ? 0.5 : 0.62, 2.7, [p.x, p.z]); } // look past the player at whoever speaks
+        const name = l.by ? NAMES[l.by] : p?.title ?? NAMES[l.who], more = MORE[id]; voice.say(l.who, l.en); const one = !more && answers.length === 1, clock = timer(); let spoken = 0; if (one) voice.length(l.who, l.en).then((s) => (spoken = s)); hud.say({ name, ar: voice.ar(l.who, l.en) ?? l.ar, text: l.en, answers: one && answers[0] === 'Continue' ? [] : more ? choices(id, (i) => { pick = i; }) : answers.map((t, i) => [t, () => { pick = i; }]) });
+        if (one && answers[0] === 'Continue') hud.tap(() => (pick = 0));
+        // only one thing to say: it is said by itself after you have read the line, a press says it at once
+        try { await until(() => { if (p && !p.seated && !p.down) p.look(pos.x, pos.z); if (one && clock() > readTime({ en: l.en + (answers[0] === 'Continue' ? '' : answers[0]), ar: l.ar }, spoken)) pick ??= 0; return pick !== null; }); if (more) await answer(id, pick, name, until); } finally { if (p) p.base = p.rest ?? 'idle'; if (job === j) { voice.stop(); hud.quiet(); } } return pick;
       },
       // a question with no line of its own: only your replies (content/more.json)
       async ask(key, name) {
@@ -81,7 +85,7 @@ export function makeKit(w, people, fight, more) {
         try { await until(() => pick !== null); await answer(key, pick, name, until); } finally { if (job === j) { voice.stop(); hud.quiet(); } } return pick;
       },
       // they shout it while the game goes on
-      shout(id, who = null) { const l = LINE[id], p = who ?? people.list.find((q) => q.model === l.who); voice.say(l.who, l.en); hud.toast(`${p?.title ?? NAMES[l.who]}: \u2068${voice.ar(l.who, l.en) ?? l.ar}\u2069 ${l.en}`); },
+      shout(id, who = null) { const l = LINE[id], p = who ?? people.list.find((q) => q.model === l.who); voice.say(l.who, l.en); hud.toast(`${p?.title ?? NAMES[l.who]}: \u2068${voice.ar(l.who, l.en) ?? l.ar}\u2069 \u2066${l.en}\u2069`); },
       async beat(list, text) { for (const p of list) { p.foe = true; p.prey = false; hud.blip(`foe${list.indexOf(p)}`, null); } goal(text); await until(() => { let n = 0; list.forEach((p, i) => { hud.blip(`foe${i}`, p.down ? null : { x: p.x, z: p.z, color: '#ff4b3e', size: 6 }); if (!p.down) n++; }); return !n; }); },
       // stay out of their sight long enough, or reach the hiding place: a friend's yard some streets away
       async lose(text = 'Lose the police') {

@@ -1,6 +1,7 @@
 // Everything on the screen that is not 3D. Other files only call the functions of `hud`; how to use them is in README.md here.
 import { makeMinimap } from './minimap.js';
 import { makeMenu } from './menu.js';
+import { makeGps } from './gps.js';
 import { hero, heroCards } from './hero.js';
 import { newGame } from './newgame.js';
 import { designing, closeDesign } from './designer.js';
@@ -10,15 +11,23 @@ const $ = (i) => document.getElementById(i), body = document.body.classList;
 const el = (tag, parent, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; if (text) e.dir = 'auto'; parent.append(e); return e; };
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.100 6.600.8-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600L2.500 9.400l6.600-.8z"/></svg>';
 const blips = new Map(), actions = new Map();
-const HEADS = { local: 'Live like a local', gang: "The Five O'Clock Gang" }, lists = {};
-let w = null, target = null, follow = null, answers = null, wasta = null, wantRange = null, top = 180;
+const HEADS = { local: 'Live like a local', south: 'Places outside Amman', gang: "The Five O'Clock Gang" }, lists = {};
+let resting = null, suggest = null, said = [], w = null, target = null, follow = null, answers = null, wasta = null, wantRange = null, top = 180;
 
 export const hud = {
   // what to do now (top left). at: [x, z] shows it on the map with the distance
   goal(title, text, at = null) {
+    resting = null; $('goal').classList.remove('rest'); $('goal').classList.toggle('none', !title && !text);
     $('goal').children[0].textContent = title ?? ''; $('goal').children[1].textContent = text ?? ''; $('goal').children[2].textContent = '';
     target = at; at ? blips.set('goal', { x: at[0], z: at[1], color: '#ffc91f', size: 10, rim: true }) : blips.delete('goal');
   },
+  // nothing to do: the place you are in and something near you. home(f): who suggests it, f() gives { title, text, far, go }. Enter or a tap starts it
+  home(f) { suggest = f; },
+  idle() { const s = suggest?.() ?? { title: 'Rainbow Street', text: 'Pick a mission' }, g = $('goal'); if (!resting) hud.goal(s.title, s.text); resting = s; g.classList.toggle('rest', !!s.go); const l = [s.title, s.text, s.go ? `${matchMedia('(pointer:coarse)').matches ? 'Tap here to go' : 'Enter to go'} · ${s.far}` : '']; l.forEach((t, i) => { if (said[i] !== t || !g.children[i].textContent) g.children[i].textContent = t; }); said = l; },
+  get resting() { return !!resting; },
+  // the place to go to, [x, z] or null: that of the goal, or else the one you chase or fight (foe0 to foe7), an order from the phone, or a shop marked there
+  get heading() { let f = null; for (let i = 0; i < 8 && !f; i++) f = blips.get(`foe${i}`); const b = target ? null : f ?? blips.get('delivery') ?? blips.get('phone-contact'); return target ?? (b ? [b.x, b.z] : null); },
+  closed: () => busy() || menu.isOpen || !!answers || ['indoors', 'away', 'film', 'trading', 'jailed'].some((c) => body.contains(c)), // is something else on the screen?
   // someone speaks. answers: [[text, function], ...]; keys 1, 2, 3 pick one (Enter too when there is only one)
   // me: the player speaks. An answer is a text, or { en, ar }
   say({ name, ar, text, me = false, answers: list = [] }) {
@@ -81,7 +90,7 @@ if (hero.asks) { // who do you want to be? Asked while the city loads
   if (lang.asks) { $('askLang').hidden = false; for (const b of $('askLang').querySelectorAll('button')) b.onclick = () => { lang.set(b.dataset.lang); $('askLang').hidden = true; }; $('askLang').querySelector('button').focus({ focusVisible: false }); }
 }
 
-const busy = () => body.contains('phone') || body.contains('trading') || body.contains('busmap') || body.contains('intro') || !body.contains('ready');
+const busy = () => body.contains('phone') || body.contains('trading') || body.contains('busmap') || body.contains('gps') || body.contains('intro') || !body.contains('ready');
 addEventListener('keydown', (e) => {
   if (designing()) { if (e.code === 'Escape') closeDesign(); e.stopImmediatePropagation(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || busy()) return;
@@ -92,11 +101,13 @@ addEventListener('keydown', (e) => {
     if (answers[i]) { e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat) answers[i](); }
     return;
   }
+  if (e.code === 'Enter' && !e.repeat && document.activeElement?.tagName !== 'BUTTON' && accept()) { e.stopImmediatePropagation(); return; }
   if (!w?.flying && !body.contains('indoors')) for (const a of actions.values()) if (a.key === e.code) { e.stopImmediatePropagation(); if (!e.repeat) push(a); return; }
 }, true);
 addEventListener('keyup', (e) => { for (const a of actions.values()) if (a.key === e.code) let_(a); });
 addEventListener('blur', () => { for (const a of actions.values()) let_(a); });
-$('goal').onclick = () => { if (!body.contains('indoors')) menu.open('missions'); };
+const accept = () => { const g = resting?.go; if (!g || hud.closed()) return false; resting = null; g(); return true; };
+$('goal').onclick = () => { $('goal').blur(); if (!accept() && !body.contains('indoors')) menu.open('missions'); };
 $('map').onclick = () => { menu.open('travel'); };
 $('credit').onclick = () => { menu.open('credits'); };
 $('menuBtn').onclick = () => { menu.open(); };
@@ -105,16 +116,16 @@ hud.wasta(0);
 
 function start(world) {
   w = world; menu.start();
-  const map = makeMinimap(document.querySelector('#map canvas'), w.geo); let yaw = 0, last = 0, ox = w.pos.x, oz = w.pos.z, v = 0;
+  const map = makeMinimap(document.querySelector('#map canvas'), w.geo), gps = (w.gps = makeGps(w, hud)); let yaw = 0, last = 0, ox = w.pos.x, oz = w.pos.z, v = 0;
   (function tick(t) {
     requestAnimationFrame(tick);
-    if (t - last < 40 || menu.isOpen || body.contains('indoors') || body.contains('away') || busy()) return; // 25 times a second is enough
+    if (t - last < 40 || menu.isOpen || body.contains('indoors') || body.contains('away') || (busy() && !gps.open)) return; // 25 times a second is enough
     const dt = Math.min(0.5, (t - last) / 1000); last = t;
     const far = w.alt > 5000; if (body.contains('space') !== far) body.toggle('space', far); if (far) return;
     const p = w.flying ? w.fp : w.pos, me = (!w.flying && follow?.()) || { x: p.x, z: p.z, face: w.flying ? w.yaw : w.face }, m = w.cam.matrixWorld.elements;
     if (Math.hypot(m[8], m[10]) > 0.05) yaw = Math.atan2(-m[8], -m[10]); // the way the camera looks
     const now = Math.min(120, Math.hypot(me.x - ox, me.z - oz) / dt); v += (now - v) * 0.1; ox = me.x; oz = me.z;
-    map.draw(me, yaw, wantRange ?? Math.min(900, Math.max(85 + v * 7, w.alt * 1.2)), [...blips.values()].sort((a, b) => !!a.rim - !!b.rim));
+    map.draw(me, yaw, wantRange ?? Math.min(900, Math.max(85 + v * 7, w.alt * 1.2)), [...blips.values()].sort((a, b) => !!a.rim - !!b.rim), { route: gps.rest() }); gps.update(me);
     if (target) { const d = Math.round(Math.hypot(target[0] - me.x, target[1] - me.z)), s = d < 1000 ? `${d} m` : `${(d / 1000).toFixed(1)} km`, e = $('goal').children[2]; if (e.textContent !== s) e.textContent = s; }
   })(0);
 }

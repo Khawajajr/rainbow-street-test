@@ -3,6 +3,7 @@
 //   shops.get(id)                 { door, owner, floor, room } in world metres, see src/city/rooms.js
 //   shops.carry('togo', '#24120a') / shops.carry(null)   something in the player's hand while walking
 //   shops.on((what, id, data) => ...)   'in', 'out', 'sit', 'stand', 'order', 'served', 'finished'
+import { has } from '../city/moonlit.js';
 import { closeUp } from '../missions/people.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -30,6 +31,8 @@ import { carName, carTitle, priceOf, yearOf, tint } from './carstock.js';
 import { plan, refuse } from '../game/pay.js';
 import { showCars } from './showcars.js';
 import { change, cuts, outfits } from './look.js';
+import { clockText } from '../alive/hours.js';
+import { lang } from '../ui/lang.js';
 import { openTrade, closeTrade, trades, wants } from './trade.js';
 
 const base = import.meta.env.VITE_DATA ?? import.meta.env.BASE_URL, loader = new GLTFLoader(), files = new Map();
@@ -45,9 +48,9 @@ export function makeShops(w, { quest = () => false } = {}) {
   // the light on the player: that of the room they are in
   const mine = lights(), dressed = new WeakMap();
   // lamp light on top of what the material already does (the painted skin and clothes of src/characters/body.js). New clothes come later: look again
-  const dress = (root, U) => root.traverse((m) => { if (m.isMesh) for (const q of [m.material].flat()) if (dressed.get(q) !== q.onBeforeCompile) {
+  const dress = (root, U) => root.traverse((m) => { if (m.isMesh) for (const q of [m.material].flat()) if (!has(q.onBeforeCompile, dressed.get(q))) {
     const a = q.onBeforeCompile, key = q.customProgramCacheKey() + '|room'; lit(q, U, 0.5); const b = q.onBeforeCompile, both = (s, r) => { a.call(q, s, r); b.call(q, s, r); };
-    q.onBeforeCompile = both; q.customProgramCacheKey = () => key; dressed.set(q, both); q.needsUpdate = true; } });
+    both.inner = a; q.onBeforeCompile = both; q.customProgramCacheKey = () => key; dressed.set(q, both); q.needsUpdate = true; } });
 
   /* ---------- people ---------- */
   async function person(s, who, x, z, yaw, near = !low) { // near: with the clothes for close by (the seller always)
@@ -192,6 +195,8 @@ export function makeShops(w, { quest = () => false } = {}) {
 
   /* ---------- ordering ---------- */
   const owner = (s) => s.info?.name_owner ?? 'Owner';
+  // paid for a table but never sat down: the order is off and the money comes back
+  function refund(s) { const i = s.queue; s.queue = null; if (i?.price) wallet.earn(i.price, 'Money back'); }
   function ask(s) {
     const m = s.menu; if (!m?.items || s.asking || quest(s.r.id)) return; s.asking = true; s.owner?.play('talk');
     const done = () => { hud.quiet(); s.asking = false; s.owner?.play(s.b.serve ? 'work' : 'idle'); };
@@ -200,7 +205,7 @@ export function makeShops(w, { quest = () => false } = {}) {
       const pay = () => !i.price || !wallet || wallet.pay(i.price, i.en) !== false;
       if (chair) { done(); if (pay()) { say('order', s.r.id, i); serve(s, i, chair.q); } }
       else if (!m.bring) { done(); if (pay()) { say('order', s.r.id, i); trade(s, { pay: !!i.price, give: [i.kind, i.color, i] }); } }
-      else hud.say({ name: owner(s), ar: 'هون ولا سفري؟', text: 'For here, or to go?', answers: [['For here', () => { done(); if (pay()) { say('order', s.r.id, i); s.queue = i; const seat = () => hud.toast('Take a seat. It is coming to your table.'); i.price ? trade(s, {}, seat) : seat(); } }], ['To go', () => { done(); if (pay()) { say('order', s.r.id, i); const drink = /cup|mug|tea|glass/.test(i.kind); trade(s, { pay: !!i.price, give: [drink ? 'togo' : 'sandwich', i.color, i] }); } }]] });
+      else hud.say({ name: owner(s), ar: 'هون ولا سفري؟', text: 'For here, or to go?', answers: [['For here', () => { done(); refund(s); if (pay()) { say('order', s.r.id, i); s.queue = i; const seat = () => hud.toast('Take a seat. It is coming to your table.'); i.price ? trade(s, {}, seat) : seat(); } }], ['To go', () => { done(); if (pay()) { say('order', s.r.id, i); const drink = /cup|mug|tea|glass/.test(i.kind); trade(s, { pay: !!i.price, give: [drink ? 'togo' : 'sandwich', i.color, i] }); } }]] });
     }]), ...(!chair && wants(s.r).length && m.items.length < 6 ? [['I have something to sell', () => { done(); shop(s, 'sell'); }]] : []), ['Nothing, thank you', done]] });
   }
   // the list to buy from and sell to, and what a barber or a laundry does
@@ -285,6 +290,7 @@ export function makeShops(w, { quest = () => false } = {}) {
 
   /* ---------- every picture ---------- */
   function near() { // the one thing to do here
+    if (api.hours && !w.flying) for (const s of live.values()) if (s.r.locked) { const [a, b] = into(s.r, pos.x, pos.z); if (b > 0 && b < 1.5 && Math.abs(a - s.r.door) < 1.1) { const t = clockText(s.next, lang.ar); return { label: `Closed. Opens at ${t}`, press: () => hud.toast(`Closed. Opens at ${t}`) }; } }
     if (trading) return null;
     const s = live.get(rooms.at(pos.x, pos.z)); if (!s || !s.full || w.flying || document.body.classList.contains('talking')) return null;
     if (chair?.q.chair && !s.hair && !s.asking) return { label: `Ask ${owner(s)} for a haircut`, press: () => shop(s) };
@@ -311,7 +317,7 @@ export function makeShops(w, { quest = () => false } = {}) {
     { let q = null, qd = 1e9; for (const s of live.values()) if (s.gen && s.want) { const d = Math.hypot(s.r.x - pos.x, s.r.z - pos.z); if (d < qd) { qd = d; q = s; } } if (q) go(q, qd < 5 ? 1e4 : low ? 5 : 4); }
     machines(dt); dusty();
     for (const s of live.values()) {
-      const r = s.r, [cx, cz] = into(r, c.x, c.z), d = Math.hypot(cx, cz), show = s.ready && d < IN + 6 && (cz > -0.3 || rooms.in(c.x, c.z) === r); s.inside.visible = show; s.dark.visible = !show; s.g.visible = d < 260;
+      const r = s.r, [cx, cz] = into(r, c.x, c.z), d = Math.hypot(cx, cz), show = s.ready && d < IN + 6 && (cz > -0.3 || rooms.in(c.x, c.z) === r); shutter(s, dt); const closed = s.down === 1; s.inside.visible = show && !closed; s.dark.visible = !show || closed; s.g.visible = d < 260;
       s.U.rd.value.set(dc).multiplyScalar(dp); if (!show && !s.job) continue;
       if (s.job) work(s, dt); if (s.hair) cutting(s, dt);
       for (const p of s.people) {
@@ -329,7 +335,7 @@ export function makeShops(w, { quest = () => false } = {}) {
       }
     }
     const id = rooms.at(pos.x, pos.z), now = id ? live.get(id) : null;
-    if (now !== here) { if (!now) closeTrade(); if (here) say('out', here.r.id); here = now; document.body.classList.toggle('inshop', !!here); if (here) { say('in', id); chime(); } }
+    if (now !== here) { if (!now) closeTrade(); if (here) { say('out', here.r.id); refund(here); } here = now; document.body.classList.toggle('inshop', !!here); if (here) { say('in', id); chime(); } }
     const lightOf = here ?? [...live.values()].find((s) => Math.hypot(s.r.x - pos.x, s.r.z - pos.z) < 12); if (lightOf) for (const k of ['rl', 'rc', 'ra', 'rd', 'rm', 'rb']) mine[k].value = lightOf.U[k].value;
     const n = near(); hud.action('shop', n ? { ...n, key: 'KeyE' } : null); hud.action('up', chair && !api.stay && !document.body.classList.contains('talking') ? { label: 'Get up', key: 'KeyX', press: getUp } : null);
     hud.action('hand', held && !n && !/box|tub/.test(held.m.kind) && !(held.sip > 0) && !document.body.classList.contains('talking') ? { label: held.m.eat ? 'Take a bite' : 'Take a sip', key: 'KeyC', press: () => { held.sip = 1; held.left -= 0.25; } } : null);
@@ -348,6 +354,14 @@ export function makeShops(w, { quest = () => false } = {}) {
     if (t > 0.18 && t < 0.88) { hold(p.b, m, face, m.eat ? 0 : Math.max(0, e - 0.75) * 2.4); s.g.worldToLocal(m.group.position); m.group.rotation.y = p.yaw; } else { m.group.position.copy(q); m.group.rotation.set(0, p.yaw, 0); }
   }
   w.tick.push(update); w.tick.push((dt) => trading?.turn?.(dt));
+  // closed for the night: a roller shutter in front, and the door is locked. Who may be open: api.hours, set by src/alive
+  let iron = null; const shutM = () => { if (iron) return iron; const c = document.createElement('canvas'); c.width = 8; c.height = 64; const g = c.getContext('2d'), l = g.createLinearGradient(0, 0, 0, 64); for (const [k, v] of [[0, '#6f7478'], [0.12, '#b9bec1'], [0.5, '#9ba1a5'], [0.88, '#7b8185'], [1, '#55595c']]) l.addColorStop(k, v); g.fillStyle = l; g.fillRect(0, 0, 8, 64); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.repeat.set(1, 1); return (iron = new T.MeshStandardMaterial({ map: t, metalness: 0.35, roughness: 0.55 })); };
+  function shutter(s, dt) {
+    const r = s.r, [on, next] = api.hours ? api.hours(r) : [true, 0], keep = here === s || !!s.job || !!s.hair || chair?.s === s || rooms.in(pos.x, pos.z) === r; s.next = next; const first = s.down === undefined; if (first) s.down = on || keep ? 0 : 1; const to = on || keep ? 0 : 1; r.locked = to === 1;
+    if (s.down !== to) { if (!s.rattled) { s.rattled = true; if (Math.hypot(r.x - pos.x, r.z - pos.z) < 30) api.rattle?.(r.x, r.floor + 1, r.z); } s.down += Math.sign(to - s.down) * Math.min(Math.abs(to - s.down), dt / 1.9); w.city.changed = true; } else s.rattled = false;
+    if (s.down > 0 && !s.roll) { const g = new T.PlaneGeometry(r.w - 0.5, 2.66, 1, 1).translate(0, -1.33, 0), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, u.getY(i) * 24); s.roll = new T.Mesh(g, shutM()); s.roll.receiveShadow = true; s.roll.position.set(0, 2.66, 0.045); s.g.add(s.roll); s.roll.updateMatrixWorld(); }
+    if (s.roll) { s.roll.visible = s.down > 0; s.roll.scale.y = Math.max(0.01, s.down); }
+  }
   const api = {
     rooms, live, update, care, bag, shop: (id, tab) => live.get(id) && shop(live.get(id), tab), open: (id) => { const r = rooms.byId.get(id); if (r && !live.has(id)) open(r); const s = live.get(id); if (s?.gen) go(s, 1e4); if (s && !s.full) people(s); return s; }, get: (id) => rooms.get(id), at: () => rooms.at(pos.x, pos.z), on: (f) => heard.push(f), ask: (id) => live.get(id) && ask(live.get(id)),
     stay: false, // true: the player cannot get up (src/opening)

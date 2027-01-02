@@ -4,25 +4,13 @@ A 3D walk through almost all of Amman, 22 km by 21 km: walk, run, fly, or zoom o
 
 **Play it:** https://khawajajr.github.io/rainbow-street-test/
 
+
 ![A street in Weibdeh](screenshot-street.jpg)
 
 ![The city from above](screenshot.jpg)
 
-## Start here (31 December 2026)
 
-The game now lives on GitHub. Ahmad is resting and Lujain carries on from here. Nobody else changes it in the meantime, and the zip files used before get no new work.
-
-- **The newest code** is in Lujain's repo, [lujainjar/rahhal](https://github.com/lujainjar/rahhal/tree/lujain), on the branch `lujain` (its `main` is empty).
-- **The public page** https://khawajajr.github.io/rainbow-street-test/ comes from the `main` branch of Ahmad's repo, [Khawajajr/rainbow-street-test](https://github.com/Khawajajr/rainbow-street-test). Pushing to `lujain` does not change it.
-
-**Still open**
-
-1. Nobody has tested it on an iPhone.
-2. The kerbs are wavy near the fast bus stop.
-3. There are walls along line 99.
-4. A zebra crossing is missing at that stop.
-5. A few steep hills have rows of walls.
-6. The overlap check below still reports TROUBLE 5 (bushes inside bushes, and awnings inside trees). It should be 0.
+This is the team's version of 2 January 2027, from the branch `mohammad-changes` of [lujainjar/rahhal](https://github.com/lujainjar/rahhal/tree/mohammad-changes), where the team works. The team's own public page is https://lujainjar.github.io/rahhal/
 
 **How to test**
 
@@ -54,8 +42,8 @@ Places in the menu jumps to famous places (a click on the round map opens it too
 You need [Git](https://git-scm.com/downloads) and [Node.js 22 or newer](https://nodejs.org).
 
 ```
-git clone -b lujain https://github.com/lujainjar/rahhal.git
-cd rahhal/game
+git clone https://github.com/Khawajajr/rainbow-street-test.git
+cd rainbow-street-test/game
 npm install
 npm run dev
 ```
@@ -101,6 +89,9 @@ Run these in `game/`:
 - `node tools/check-overlaps.mjs src/city public 40`: do things stand inside each other? TROUBLE must be 0.
 - `node tools/check-airport.mjs`: walks through the airport. You want "stuck 0".
 - `node tools/check-lights.mjs`: the traffic lights. After moving streets, houses or bus stops run `node tools/lights.mjs` first.
+- `node tools/check-shops.mjs`: walks into shops of every kind, buys, sells, uses the barber and the laundry, and checks the money. It opens a hidden browser: how to start it is at the top of the file.
+- `node tools/check-taj.mjs`: walks through Taj Mall in Abdoun: every door, escalator, lift, floor and shop, the cinema and the terrace. "stuck 0, jumps 0" is what you want.
+- `node tools/check-path.mjs`: plays into every mission and looks if the yellow path shows wherever a step has a place to go. Run it after adding a mission. It opens a hidden browser: how to start it is at the top of the file.
 - `node tools/check-ground.mjs src/city public 5`: do houses sink into the ground? There must be no line about a window in the ground or a street through a house.
 
 ## What is real and what is made up

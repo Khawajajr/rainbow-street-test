@@ -1,0 +1,555 @@
+[
+ {
+  "id": "siq",
+  "where": "petra",
+  "title": {
+   "en": "The Siq",
+   "ar": "السيق"
+  },
+  "sign": {
+   "en": "A deep split in the sandstone, the main way into Petra from the east. In places it is only 3 to 4 metres wide.",
+   "ar": "شقّ عميق في الصخر الرملي، وهو المدخل الرئيسي للبتراء من الشرق. عرضه في بعض الأماكن من 3 إلى 4 أمتار فقط."
+  },
+  "told": {
+   "en": "No hand cut this way. The mountain split by itself, and people only tidied it up. Look up: that is all the sky you get until the end.",
+   "ar": "ما حدا حفر هالطريق. الجبل انشق لحاله، والناس بس رتّبته. اطّلعوا لفوق: هاي كل السما اللي إلكم لحد الآخر."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Petra",
+   "https://whc.unesco.org/en/list/326"
+  ],
+  "by": "so-odeh"
+ },
+ {
+  "id": "water",
+  "where": "petra",
+  "title": {
+   "en": "Water in the desert",
+   "ar": "الماء في الصحراء"
+  },
+  "sign": {
+   "en": "Dams, a tunnel, channels and cisterns caught the winter rain. That is how a whole city could live in a dry land.",
+   "ar": "سدود ونفق وقنوات وآبار جمعت مطر الشتاء. هكذا عاشت مدينة كاملة في أرض جافة."
+  },
+  "told": {
+   "en": "Everybody takes pictures of the Treasury. But the clever part is this little channel in the wall. No water, no Petra.",
+   "ar": "الكل بصوّر الخزنة. بس الشطارة بهالقناة الصغيرة بالحيط. بلا مي، ما في بترا."
+  },
+  "sources": [
+   "https://whc.unesco.org/en/list/326"
+  ],
+  "by": "so-odeh"
+ },
+ {
+  "id": "treasury",
+  "where": "petra",
+  "title": {
+   "en": "The Treasury (Al-Khazneh)",
+   "ar": "الخزنة"
+  },
+  "sign": {
+   "en": "Carved into the cliff: 24.9 metres wide, 38.77 metres high. Probably the tomb of a king, maybe Aretas IV. No writing says whose it is.",
+   "ar": "منحوتة في الجبل: عرضها 24.9 مترًا وارتفاعها 38.77 مترًا. يُرجّح أنها قبر ملك، ربما الحارث الرابع. ولا كتابة تقول لمن هي."
+  },
+  "told": {
+   "en": "There was never any treasure in there. It is a tomb, most likely for a king. In 2024 they found twelve people buried under it, and until today nobody knows who they are.",
+   "ar": "عمرها ما كان فيها خزنة. هاد قبر، والأغلب لملك. بالألفين وأربعة وعشرين لقوا تحتها طنعش واحد مدفونين، ولليوم ما حدا بيعرف مين هم."
+  },
+  "sources": [
+   "https://archnet.org/sites/10364",
+   "https://smarthistory.org/petra-rock-cut-facades"
+  ],
+  "open": "Its date is not sure: 1st century BC to 2nd century AD in different sources.",
+  "by": "so-sultan"
+ },
+ {
+  "id": "facades",
+  "where": "petra",
+  "title": {
+   "en": "The Street of Facades",
+   "ar": "شارع الواجهات"
+  },
+  "sign": {
+   "en": "Rows of tombs cut into the rock. Petra has more than 3,000 monuments cut from rock, and many were not tombs: people lived and ate in them.",
+   "ar": "صفوف من القبور المنحوتة في الصخر. في البتراء أكثر من 3000 معلم منحوت، وكثير منها لم يكن قبورًا: سكنها الناس وأكلوا فيها."
+  },
+  "told": {
+   "en": "People say Petra is a city of the dead. Not true. Many of these rooms have benches along the walls. Families sat there and ate together.",
+   "ar": "بحكوا بترا مدينة أموات. مش صحيح. كتير من هالغرف فيها مقاعد عالحيطان. كانوا يقعدوا ياكلوا مع بعض."
+  },
+  "sources": [
+   "https://smarthistory.org/petra-rock-cut-facades"
+  ],
+  "by": "so-nayef"
+ },
+ {
+  "id": "theatre",
+  "where": "petra",
+  "title": {
+   "en": "The Theatre",
+   "ar": "المسرح"
+  },
+  "sign": {
+   "en": "Cut out of the hillside in the 1st century BC. It held about 8,500 people. An earthquake in the year 363 damaged it badly.",
+   "ar": "منحوت في سفح الجبل في القرن الأول قبل الميلاد. كان يتّسع لنحو 8500 شخص. وألحق به زلزال سنة 363 ضررًا كبيرًا."
+  },
+  "told": {
+   "en": "Eight and a half thousand people sat here. Say something from the middle, and your friend hears you from the last row. Go on, try.",
+   "ar": "تمن آلاف وخمسمية واحد كانوا يقعدوا هون. احكوا إشي من النص، وصاحبكم بسمعكم من آخر صف. يلا، جرّبوا."
+  },
+  "sources": [
+   "https://smarthistory.org/petra-rock-cut-facades",
+   "https://en.wikipedia.org/wiki/Petra"
+  ],
+  "by": "so-nayef"
+ },
+ {
+  "id": "urn",
+  "where": "petra",
+  "title": {
+   "en": "The Urn Tomb",
+   "ar": "قبر الجرة"
+  },
+  "sign": {
+   "en": "A great tomb that became a church. An inscription in red paint names the bishop Jason, about the year 447.",
+   "ar": "قبر كبير صار كنيسة. وفيه كتابة بالدهان الأحمر تذكر الأسقف ياسون، نحو سنة 447."
+  },
+  "told": {
+   "en": "First a tomb, then a church, and now pigeons. Every one of them said: what a beautiful ceiling. Look at the colours of the rock.",
+   "ar": "كان قبر، وصار كنيسة، وهلأ للحمام. وكلهم حكوا: ما أحلى السقف. شوفوا ألوان الصخر."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Petra",
+   "https://whc.unesco.org/en/list/326"
+  ],
+  "by": "so-hala"
+ },
+ {
+  "id": "street",
+  "where": "petra",
+  "title": {
+   "en": "The Colonnaded Street",
+   "ar": "شارع الأعمدة"
+  },
+  "sign": {
+   "en": "The main street of the city. When Petra became part of the Roman Empire in the year 106, the street was made narrower for pavements, with 72 columns on each side.",
+   "ar": "الشارع الرئيسي للمدينة. بعد أن صارت البتراء جزءًا من الإمبراطورية الرومانية سنة 106، ضُيّق الشارع لعمل أرصفة، مع 72 عمودًا على كل جانب."
+  },
+  "told": {
+   "en": "This was the market. Incense from Arabia, silk from China, spices from India. All of it came past here, and all of it paid.",
+   "ar": "هون كان السوق. بخور من الجزيرة، وحرير من الصين، وبهارات من الهند. كله كان يمر من هون، وكله كان يدفع."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Petra",
+   "https://whc.unesco.org/en/list/326"
+  ],
+  "by": "so-khalaf"
+ },
+ {
+  "id": "qasr",
+  "where": "petra",
+  "title": {
+   "en": "Qasr al-Bint",
+   "ar": "قصر البنت"
+  },
+  "sign": {
+   "en": "A temple that was built with stones, not cut from the rock. It still stands, in spite of the earthquakes.",
+   "ar": "معبد مبني بالحجارة، لا منحوت في الصخر. وما زال واقفًا رغم الزلازل."
+  },
+  "told": {
+   "en": "The name means the castle of the girl. But it is no castle, and there was no girl. It was a temple.",
+   "ar": "اسمه قصر البنت. بس لا هو قصر، ولا كان في بنت. هاد معبد."
+  },
+  "sources": [
+   "https://whc.unesco.org/en/list/326",
+   "https://en.wikipedia.org/wiki/Petra"
+  ],
+  "by": "so-khalaf"
+ },
+ {
+  "id": "monastery",
+  "where": "petra",
+  "title": {
+   "en": "The Monastery (Ad-Deir)",
+   "ar": "الدير"
+  },
+  "sign": {
+   "en": "Despite the name, it was not a monastery. Inside is one great hall with a place to eat and a raised platform at the back.",
+   "ar": "رغم الاسم، لم يكن ديرًا. في الداخل قاعة كبيرة واحدة فيها مكان للطعام ومنصّة في آخرها."
+  },
+  "told": {
+   "en": "You climbed more than eight hundred steps, so I will tell you the truth: it was never a monastery. Sit down. The view is real, and so is the tea.",
+   "ar": "طلعتوا فوق تمنمية درجة، فبحكيلكم الصحيح: عمره ما كان دير. اقعدوا. المنظر حقيقي، والشاي كمان."
+  },
+  "sources": [
+   "https://smarthistory.org/petra-rock-cut-facades",
+   "https://www.roughguides.com/jordan/petra/monastery-route"
+  ],
+  "open": "Its size differs between sources.",
+  "by": "so-thamer"
+ },
+ {
+  "id": "end",
+  "where": "petra",
+  "title": {
+   "en": "Why the city became empty",
+   "ar": "لماذا خلت المدينة"
+  },
+  "sign": {
+   "en": "Trade moved to the sea, and the earthquake of 363 broke the water system. In 1812 the traveller Burckhardt wrote about Petra, and Europe heard of it again. The people who lived around it had never lost it.",
+   "ar": "انتقلت التجارة إلى البحر، وعطّل زلزال سنة 363 نظام المياه. وفي سنة 1812 كتب الرحّالة بوركهارت عن البتراء فسمعت بها أوروبا من جديد. أما أهل المنطقة فلم يفقدوها يومًا."
+  },
+  "told": {
+   "en": "They say a man from Switzerland discovered Petra. Discovered it? People from here showed him the way!",
+   "ar": "بحكوا واحد سويسري اكتشف بترا. اكتشفها؟ ما هو أهل البلد دلّوه عالطريق!"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Petra"
+  ],
+  "by": "so-thamer"
+ },
+ {
+  "id": "rum",
+  "where": "rum",
+  "title": {
+   "en": "Wadi Rum",
+   "ar": "وادي رم"
+  },
+  "sign": {
+   "en": "A protected desert of about 740 square kilometres, World Heritage since 2011. People have lived here for 12,000 years.",
+   "ar": "صحراء محمية مساحتها نحو 740 كيلومترًا مربعًا، وهي تراث عالمي منذ 2011. عاش الناس هنا 12 ألف سنة."
+  },
+  "told": {
+   "en": "Some call it the Valley of the Moon. I have not been to the moon. But twelve thousand years of people stayed here, so the water and the company must be good.",
+   "ar": "في ناس بسمّوه وادي القمر. أنا ما رحت عالقمر. بس الناس هون من طنعش ألف سنة، يعني القعدة بتسوى."
+  },
+  "sources": [
+   "https://whc.unesco.org/en/list/1377",
+   "https://en.wikipedia.org/wiki/Wadi_Rum"
+  ],
+  "by": "so-zayed"
+ },
+ {
+  "id": "khazali",
+  "where": "rum",
+  "title": {
+   "en": "Khazali Canyon",
+   "ar": "سيق الخزعلي"
+  },
+  "sign": {
+   "en": "A narrow canyon with very old drawings of people and animals. Wadi Rum has 25,000 rock drawings and 20,000 inscriptions.",
+   "ar": "شقّ ضيّق فيه رسوم قديمة جدًا لناس وحيوانات. في وادي رم 25 ألف رسم صخري و20 ألف نقش."
+  },
+  "told": {
+   "en": "No phone, no paper. He wanted to say \"I was here\", so he wrote it on the mountain. Look with your eyes, not with your hands.",
+   "ar": "لا تلفون ولا ورق. كان بدّه يحكي: أنا كنت هون، فكتبها عالجبل. اتفرّجوا بعيونكم، مش بإيديكم."
+  },
+  "sources": [
+   "https://whc.unesco.org/en/list/1377",
+   "https://en.wikipedia.org/wiki/Wadi_Rum"
+  ],
+  "by": "so-rashid"
+ },
+ {
+  "id": "pillars",
+  "where": "rum",
+  "title": {
+   "en": "The Seven Pillars of Wisdom",
+   "ar": "أعمدة الحكمة السبعة"
+  },
+  "sign": {
+   "en": "The old name of this mountain is Jabal al-Mazmar. It got its new name in the 1980s, after the book of T. E. Lawrence. The book does not speak of this mountain.",
+   "ar": "الاسم القديم لهذا الجبل هو جبل المزمار. أُطلق عليه الاسم الجديد في الثمانينيات، نسبةً إلى كتاب لورنس. والكتاب لا يتحدث عن هذا الجبل."
+  },
+  "told": {
+   "en": "Seven pillars? Count them. Most people stop at five. The old people call it Al-Mazmar.",
+   "ar": "سبع أعمدة؟ عدّوهم. أغلب الناس بتوقف عند الخمسة. الكبار بسمّوه المزمار."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wadi_Rum"
+  ],
+  "by": "so-zayed"
+ },
+ {
+  "id": "spring",
+  "where": "rum",
+  "title": {
+   "en": "Lawrence's Spring",
+   "ar": "عين الشلالة"
+  },
+  "sign": {
+   "en": "Ain Shalaaleh: a small spring that T. E. Lawrence wrote about when he passed here in 1917. Nabataean writing stands on the rock above it.",
+   "ar": "عين الشلالة: نبع صغير كتب عنه لورنس حين مرّ من هنا سنة 1917. وعلى الصخر فوقه كتابة نبطية."
+  },
+  "told": {
+   "en": "They named it after Lawrence because he washed here once. Our goats drink here every day, and nobody named it after them.",
+   "ar": "سمّوها على اسم لورنس لأنه تغسّل فيها مرة. غنمنا بتشرب منها كل يوم، وما حدا سمّاها على اسمها."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wadi_Rum"
+  ],
+  "open": "Another spring, Ain Abu Aineh, is often shown under the same name.",
+  "by": "so-mutlaq"
+ },
+ {
+  "id": "stone",
+  "where": "rum",
+  "title": {
+   "en": "How the mountains were made",
+   "ar": "كيف تكوّنت الجبال"
+  },
+  "sign": {
+   "en": "Sandstone full of iron gives the red colour. Wind and water cut the arches, the bridges and the small holes that look like honeycomb.",
+   "ar": "حجر رملي غني بالحديد يعطي اللون الأحمر. والريح والماء نحتا الأقواس والجسور والثقوب الصغيرة التي تشبه خلية النحل."
+  },
+  "told": {
+   "en": "The red is iron. The mountain is rusting, like my car. But the mountain gets more beautiful.",
+   "ar": "اللون الأحمر هاد حديد. الجبل عم بصدّي، زي سيارتي. بس الجبل بحلى."
+  },
+  "sources": [
+   "https://whc.unesco.org/en/list/1377",
+   "https://en.wikipedia.org/wiki/Wadi_Rum"
+  ],
+  "by": "so-rashid"
+ },
+ {
+  "id": "bedu",
+  "where": "rum",
+  "title": {
+   "en": "The Bedouin of the south",
+   "ar": "بدو الجنوب"
+  },
+  "sign": {
+   "en": "UNESCO lists the knowledge of the Bedouin of Petra and Wadi Rum: animals and plants, tents, tracking and climbing.",
+   "ar": "سجّلت اليونسكو معارف بدو البتراء ووادي رم: الحيوانات والنباتات، والخيام، وقصّ الأثر، وتسلّق الجبال."
+  },
+  "told": {
+   "en": "My grandfather read the sand like you read your phone. Who passed, when, and whether the camel was tired.",
+   "ar": "جدّي كان يقرا الرمل زي ما إنتو بتقروا تلفوناتكم. مين مرق، وإيمتى، والجمل تعبان ولا لأ."
+  },
+  "sources": [
+   "https://ich.unesco.org/ar/RL/-00122"
+  ],
+  "by": "so-awwad"
+ },
+ {
+  "id": "films",
+  "where": "rum",
+  "title": {
+   "en": "Mars is here",
+   "ar": "المريخ هنا"
+  },
+  "sign": {
+   "en": "Many films were made here: Lawrence of Arabia (1962), The Martian, Dune, and the Jordanian film Theeb.",
+   "ar": "صُوّرت هنا أفلام كثيرة: لورنس العرب (1962)، والمريخي، وكثيب، والفيلم الأردني ذيب."
+  },
+  "told": {
+   "en": "They come here to film Mars. I told them: Mars has no tea. They stayed a month.",
+   "ar": "بيجوا يصوّروا المريخ هون. حكيتلهم: المريخ ما فيه شاي. ضلّوا شهر."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wadi_Rum"
+  ],
+  "by": "so-lamees"
+ },
+ {
+  "id": "sea-low",
+  "where": "sea",
+  "title": {
+   "en": "The lowest place on Earth",
+   "ar": "أخفض مكان على الأرض"
+  },
+  "sign": {
+   "en": "The shore is about 440 metres below the level of the oceans. No dry land on Earth is lower.",
+   "ar": "يقع الشاطئ على عمق نحو 440 مترًا تحت مستوى المحيطات. ولا توجد يابسة أخفض منه على الأرض."
+  },
+  "told": {
+   "en": "There is nowhere lower than this. So from here on, everything goes up.",
+   "ar": "ما في أوطى من هون. يعني من هون وطالع، كل إشي بتحسّن."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dead_Sea"
+  ],
+  "by": "so-rania"
+ },
+ {
+  "id": "sea-float",
+  "where": "sea",
+  "title": {
+   "en": "Why you float",
+   "ar": "لماذا تطفو"
+  },
+  "sign": {
+   "en": "About a third of the water is salt, almost ten times as much as in the oceans. It is so heavy that it lifts you up.",
+   "ar": "نحو ثلث الماء ملح، أي ما يقارب عشرة أضعاف ملوحة المحيطات. وهو ثقيل لدرجة أنه يرفعك."
+  },
+  "told": {
+   "en": "A third of this water is salt. You try to dive, and the sea tells you: no.",
+   "ar": "المي تلتها ملح. بتحاولوا تغطسوا، والبحر بحكيلكم: لأ."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dead_Sea"
+  ],
+  "by": "so-sami"
+ },
+ {
+  "id": "sea-fish",
+  "where": "sea",
+  "title": {
+   "en": "Why it is called dead",
+   "ar": "لماذا سمّي ميتًا"
+  },
+  "sign": {
+   "en": "The water is too salty for fish and plants. Only tiny living things like bacteria can live in it.",
+   "ar": "الماء شديد الملوحة على الأسماك والنباتات. ولا تعيش فيه إلا كائنات دقيقة مثل البكتيريا."
+  },
+  "told": {
+   "en": "They say there is nothing but bacteria. So, do bacteria not eat bait?",
+   "ar": "بحكوا ما في غير بكتيريا. طيب، والبكتيريا ما بتاكل طُعم؟"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dead_Sea"
+  ],
+  "by": "so-tareq"
+ },
+ {
+  "id": "sea-shrink",
+  "where": "sea",
+  "title": {
+   "en": "The sea that walks away",
+   "ar": "البحر الذي يبتعد"
+  },
+  "sign": {
+   "en": "The level drops by more than a metre every year, because most of the river water that fed it is used before it arrives. In the early 1980s it was about 40 metres higher.",
+   "ar": "ينخفض المستوى أكثر من متر كل سنة، لأن معظم مياه النهر التي كانت تغذّيه تُستعمل قبل أن تصل. وفي أوائل الثمانينيات كان أعلى بنحو 40 مترًا."
+  },
+  "told": {
+   "en": "Every year the sea goes down a metre and more. When I was small, the waves came up to the road.",
+   "ar": "كل سنة البحر بنزل متر وأكثر. لما كنت صغيرة، كان الموج يوصل للشارع."
+  },
+  "sources": [
+   "https://jordantimes.com/news/local/experts-urge-immediate-intervention-save-drying-dead-sea"
+  ],
+  "by": "so-rania"
+ },
+ {
+  "id": "sea-tar",
+  "where": "sea",
+  "title": {
+   "en": "Black gold of the old days",
+   "ar": "ذهب أسود من زمان"
+  },
+  "sign": {
+   "en": "In ancient times, lumps of natural tar floated on this sea. It was sold to Egypt, where it was used for mummies.",
+   "ar": "في القديم كانت قطع من القار الطبيعي تطفو على هذا البحر. وكانت تُباع إلى مصر وتُستعمل في المومياوات."
+  },
+  "told": {
+   "en": "Long ago the sea threw up black tar, and they sold it to Egypt for the mummies. So my grandfathers were exporters before the telephone!",
+   "ar": "زمان كان البحر يرمي قار أسود، ويبيعوه لمصر عشان المومياوات. يعني جدودي كانوا يصدّروا قبل التلفون!"
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dead_Sea"
+  ],
+  "by": "so-nidal"
+ },
+ {
+  "id": "aqaba-flag",
+  "where": "aqaba",
+  "title": {
+   "en": "The big flag",
+   "ar": "العلم الكبير"
+  },
+  "sign": {
+   "en": "The pole is 130 metres tall. It carries the flag of the Arab Revolt, in memory of the battle of Aqaba in 1917.",
+   "ar": "السارية ارتفاعها 130 مترًا، وترفع علم الثورة العربية الكبرى تخليدًا لمعركة العقبة عام 1917."
+  },
+  "told": {
+   "en": "When I get lost at sea, I look for the flag. I have never been lost.",
+   "ar": "لما بضيع بالبحر، بدوّر عالعلم. بعمري ما ضعت."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aqaba_Flagpole"
+  ],
+  "by": "so-majed"
+ },
+ {
+  "id": "aqaba-fort",
+  "where": "aqaba",
+  "title": {
+   "en": "The fort of the pilgrims",
+   "ar": "قلعة الحجّاج"
+  },
+  "sign": {
+   "en": "The fort was built in the 16th century, in the time of the Mamluks. Pilgrims on the road to Mecca slept here.",
+   "ar": "بُنيت القلعة في القرن السادس عشر في زمن المماليك، وكان الحجّاج في طريقهم إلى مكة ينامون فيها."
+  },
+  "told": {
+   "en": "In the old days it was a hotel. But breakfast was not free.",
+   "ar": "زمان كانت فندق. بس بلا فطور مجاني."
+  },
+  "sources": [
+   "https://en.wikipedia.org/wiki/Aqaba_Fortress"
+  ],
+  "by": "so-majed"
+ },
+ {
+  "id": "aqaba-coast",
+  "where": "aqaba",
+  "title": {
+   "en": "The only coast",
+   "ar": "الساحل الوحيد"
+  },
+  "sign": {
+   "en": "Jordan has only about 27 kilometres of sea coast, and all of it is here.",
+   "ar": "للأردن نحو 27 كيلومترًا فقط من الساحل البحري، وكلها هنا."
+  },
+  "told": {
+   "en": "We have only twenty-seven kilometres of sea. So we love them one by one.",
+   "ar": "عنّا بس سبعة وعشرين كيلو بحر. عشان هيك منحبهم واحد واحد."
+  },
+  "sources": [
+   "https://divernet.com/scuba-diving/scuba-diving-in-jordan-and-aqaba-wrecks/"
+  ],
+  "by": "so-karam"
+ },
+ {
+  "id": "aqaba-tank",
+  "where": "aqaba",
+  "title": {
+   "en": "The tank in the sea",
+   "ar": "الدبابة في البحر"
+  },
+  "sign": {
+   "en": "In 1999 an old army tank, an M42, was put on the sea floor, about 5 or 6 metres deep. Now fish and corals live on it.",
+   "ar": "في عام 1999 أُنزلت دبابة قديمة للجيش من طراز M42 إلى قاع البحر على عمق نحو 5 أو 6 أمتار، واليوم تعيش عليها الأسماك والمرجان."
+  },
+  "told": {
+   "en": "It was a tank, and now it is a block of flats for fish. No rent.",
+   "ar": "كانت دبابة، وهلأ عمارة سمك. بلا إيجار."
+  },
+  "sources": [
+   "https://ermakvagus.com/Asia/Jordan/Aqaba/new-canyon.html"
+  ],
+  "by": "so-tala"
+ },
+ {
+  "id": "aqaba-reef",
+  "where": "aqaba",
+  "title": {
+   "en": "The reef",
+   "ar": "الشعاب المرجانية"
+  },
+  "sign": {
+   "en": "A large part of the sea floor is protected. The marine reserve is about 7 kilometres long.",
+   "ar": "جزء كبير من قاع البحر محمي، ويمتد المتنزه البحري نحو 7 كيلومترات."
+  },
+  "told": {
+   "en": "Coral grows very slowly. Break one branch, and your granddaughter will still be waiting for it.",
+   "ar": "المرجان بكبر شوي شوي. يعني لو كسرت غصن، بتستنّاه حفيدتك."
+  },
+  "sources": [
+   "https://divemagazine.com/scuba-diving-travel/aqabas-underwater-military-museum"
+  ],
+  "by": "so-tala"
+ }
+]

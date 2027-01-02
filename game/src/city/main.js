@@ -1,4 +1,5 @@
 // The whole city: index.html starts here. Add ?low for phones, ?at=x,z to start somewhere.
+import { moonlit } from './moonlit.js';
 import { makeTime, glowMat } from './time.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -13,6 +14,8 @@ import { oldLook } from './oldlook.js';
 import { makeCity } from './city.js';
 import { makeLandmarks } from './landmarks.js';
 import { makeAbdali } from '../abdali/index.js';
+import { makeTaj } from '../taj/index.js';
+import { makeCivil } from '../civil/index.js';
 import { makeLife } from './life.js';
 import { makeEarth } from './earth.js';
 import { makeBuses } from './buses.js';
@@ -23,7 +26,7 @@ import { makeMirror } from './mirror.js';
 import { hud as onScreen } from '../ui/hud.js';
 import { lightPicture } from './lightpicture.js';
 import { low, phone, makeQuality } from './quality.js';
-import { smallPictures, lightShadows, picture, makeSweeper } from './lighter.js';
+import { smallPictures, lightShadows, picture, makeSweeper, makeTidy } from './lighter.js';
 import { safe } from '../game/safe.js';
 import { story as saved, where } from '../story/state.js';
 import { groundAt } from './underfoot.js';
@@ -43,11 +46,12 @@ safe.watch(renderer);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.autoUpdate = false;
 renderer.shadowMap.type = low ? T.PCFShadowMap : T.PCFSoftShadowMap;
-lightShadows(renderer); if (low) smallPictures(1024);
+if (low) smallPictures(1024); else smallPictures(Infinity); // computers: only remembers the models, for makeSweeper
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
 document.body.prepend(renderer.domElement);
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, 0.12, 9000);
+const shadows = lightShadows(renderer, scene);
 scene.fog = new T.Fog('#c9d3dc', 250, low ? 1050 : 3900);
 const tex = (f, srgb) => {
   const t = picture(`${base}tex/${f}.webp`, low ? (f === 'shops' ? 1024 : 512) : 0);
@@ -64,7 +68,7 @@ await Promise.all([document.fonts.load('800 80px Tajawal', 'مخبز')]).catch((
 const [hdr, girl, city] = await Promise.all([
   new HDRLoader().loadAsync(base + 'tex/sky.hdr'),
   loadHero(hero.now),
-  makeCity({ scene, renderer, cam, base, tex, low, ...(safe.light ? { near: 200, far: 700 } : {}) }),
+  makeCity({ shadows, scene, renderer, cam, base, tex, low, ...(safe.light ? { near: 200, far: 700 } : {}) }),
 ]);
 hdr.mapping = T.EquirectangularReflectionMapping;
 let skyRot = 0;
@@ -93,7 +97,9 @@ scene.add(sun, sun.target, hemi);
 await city.geo.need(-1500, -1350, -1250, -1100).then(() => city.geo.need(560, -720, 1200, 120));
 makeLandmarks({ scene, geo: city.geo, tex, extra: city.mats.extra, base, low });
 const abdali = makeAbdali({ scene, city, tex, low, renderer });
-const life = makeLife({ scene, city, low, loadModel: (w) => begun.then(() => new GLTFLoader().loadAsync(`${base}people/${w}.glb`)) });
+const taj = makeTaj({ scene, city, tex, low, abdali }); // Taj Mall
+const civil = makeCivil({ scene, city, low }); // the Civil Status office in Tabarbour
+const life = makeLife({ shadows, scene, city, low, loadModel: (w) => begun.then(() => new GLTFLoader().loadAsync(`${base}people/${w}.glb`)) });
 
 const lights = makeLightPosts({ scene, geo: city.geo, low });
 const buses = await makeBuses({ scene, city, life, low, base, begun });
@@ -119,7 +125,7 @@ const swapHero = async () => { const h = hero.now; if (h === meOf) return; try {
 hero.on(swapHero);
 // for things that need the walker: hold = { x, y, z, face, off } keeps them in one place (a chair); pose = what to do after the walking animation; tick = every picture
 // lock(x, z): while set, says where the walker may be put (jail); slow: 1 is normal time; pace: how fast the player may walk, less than 1 in the middle of a blow
-const world_ = { hold: null, pose: [], tick: [], lock: null, slow: 1, pace: 1 };
+const world_ = { hold: null, pose: [], tick: [], lock: null, slow: 1, pace: 1, far: null }; // far: a place outside the map with its own ground and haze
 // the design window: it borrows the character, and the city waits
 async function designHero(start) {
   await swapHero();
@@ -130,10 +136,12 @@ async function designHero(start) {
 const pos = new T.Vector3(); let yaw = 0, pitch = 0.1, dist = 3.6, face = 0, speed = 0, vy = 0, air = 0, flying = null;
 async function go(x, z, y = null) {
   if (world_.lock && !world_.lock(x, z)) return;
+  if (world_.far && !world_.far.inside(x, z)) world_.far.leave(); // back to Amman from Petra or Wadi Rum
   if (window.world?.buses.riding) world.buses.leave(), await 0;
   world_.hold?.off?.();
   await geo.need(x - 80, z - 80, x + 80, z + 80);
   [x, z] = city.push(x, z, 0.4);
+  if (Math.hypot(x - pos.x, z - pos.z) > 600) city.tidy();
   pos.set(x, geo.foot(x, z), z);
   if (y !== null) yaw = face = y;
   city.changed = true;
@@ -186,7 +194,7 @@ cv.addEventListener('dblclick', (e) => {
   if (!inMap(x, z)) return;
   fp.set(x, y, z); if (!air2) air2 = true; setFly(false);
 });
-const MB = geo.meta, inMap = (x, z) => x > MB.x0 * MB.region + 200 && x < (MB.x1 + 1) * MB.region - 200 && z > MB.z0 * MB.region + 200 && z < (MB.z1 + 1) * MB.region - 200;
+const MB = geo.meta, inMap = (x, z) => world_.far ? world_.far.inside(x, z) : x > MB.x0 * MB.region + 200 && x < (MB.x1 + 1) * MB.region - 200 && z > MB.z0 * MB.region + 200 && z < (MB.z1 + 1) * MB.region - 200;
 $('fly').onclick = () => { setFly(!air2); $('fly').blur(); };
 for (const [i, f] of [['in', () => zoom(-28)], ['out', () => zoom(28)], ['up', () => (lift.up = 1)], ['down', () => (lift.up = -1)]]) {
   let t = 0; const b = $(i), stop = () => { clearInterval(t); t = 0; lift.up = 0; };
@@ -232,11 +240,13 @@ function step(dt) {
     pos.set(o.x, o.y, o.z); face = o.face; speed = air = 0; jump = false; seen = touch.size ? 0 : seen + dt;
     if (o.look !== undefined && seen > 0.7) yaw += ((((o.look - yaw + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * Math.min(4.5, 0.6 + o.v * 0.3));
   } else {
-  geo.mall?.step(pos.x, pos.y, pos.z);
+  geo.mall?.step(pos.x, pos.y, pos.z); geo.taj?.step(pos.x, pos.y, pos.z); geo.civil?.step(pos.x, pos.y, pos.z);
   let x = pos.x + Math.sin(face) * speed * dt, z = pos.z + Math.cos(face) * speed * dt;
   [x, z] = life.push(x, z, 0.3, pos.y);
   [x, z] = buses.push(x, z, 0.32);
   [x, z] = abdali.push(x, z, 0.32);
+  [x, z] = taj.push(x, z, 0.32);
+  [x, z] = civil.push(x, z, 0.32);
   [x, z] = city.push(x, z, 0.36);
   if (!air && geo.rail(pos.x, pos.z, pos.y, x, z)) { if (!geo.rail(pos.x, pos.z, pos.y, x, pos.z)) z = pos.z; else if (!geo.rail(pos.x, pos.z, pos.y, pos.x, z)) x = pos.x; else { x = pos.x; z = pos.z; } } // the rail of a bridge
   let g = geo.foot(x, z, pos.y);
@@ -282,7 +292,7 @@ function step(dt) {
       tx = at_.x - Math.cos(y2) * side, ty = at_.y + (air2 ? 0 : ride ? 1.35 : 1.55), tz = at_.z + Math.sin(y2) * side, dy = Math.sin(p), dx = -Math.sin(y2) * Math.cos(p), dz = -Math.cos(y2) * Math.cos(p);
     let d = 0.5, m = Math.min(dist, 16);
     const walk = !air2 && !ride, room = walk && geo.rooms?.by(pos.x, pos.z);
-    const hit = (d) => { const x = tx + dx * d, z = tz + dz * d, y = ty + dy * d; if (room) { const c = geo.rooms.clear(room, x, y, z); if (c !== undefined) return !c; } if (geo.mall?.me && !air2 && !ride) return !geo.mall.clear(x, y, z); if (walk && buses.lanes.blocks(pos, x, y, z)) return true; const b = geo.inside(x, z); if (b) return y < topOf(b, x, z) + 0.4; if (y < geo.floor(x, z) + 0.2) return true; for (const q of geo.roadsAt(x, z)) if (q.r.bridge && q.e < 0.2) { const k = geo.level(q); if (y < k + 0.3 && y > k - 1.2) return true; } return false; }
+    const hit = (d) => { const x = tx + dx * d, z = tz + dz * d, y = ty + dy * d; if (room) { const c = geo.rooms.clear(room, x, y, z); if (c !== undefined) return !c; } if (geo.mall?.me && !air2 && !ride) return !geo.mall.clear(x, y, z); if (geo.taj?.me && !air2 && !ride) return !geo.taj.clear(x, y, z); if (geo.civil?.me && !air2 && !ride) return !geo.civil.clear(x, y, z); if (walk && buses.lanes.blocks(pos, x, y, z)) return true; const b = geo.inside(x, z); if (b) return y < topOf(b, x, z) + 0.4; if (y < geo.floor(x, z) + 0.2) return true; for (const q of geo.roadsAt(x, z)) if (q.r.bridge && q.e < 0.2) { const k = geo.level(q); if (y < k + 0.3 && y > k - 1.2) return true; } return false; }
     if (dist < 16) { while (d < m && !hit(d + 0.3)) d += 0.2; d = Math.min(d, dist); if (walk && near > 0) d = near + (d - near) * (1 - Math.exp(-dt * (d < near ? (room ? 11 : 30) : 5))); near = walk ? d : 0; } else { d = dist; near = 0; } // no sudden jumps of the camera
     cam.position.set(tx + dx * d, ty + dy * d, tz + dz * d);
     if (dist >= 14 && dist < 400) { // over the roofs, never through a house
@@ -292,14 +302,17 @@ function step(dt) {
     if (shown > 0.05) cam.lookAt(tx, ty, tz); else cam.rotation.set(-p, y2 + Math.PI, 0, 'YXZ');
     me.visible = d > 0.9 && !air2 && dist < 400 && !ride?.hide;
   }
-  alt = cam.position.y - geo.hill(clamp(cam.position.x, -14e3, 12e3), clamp(cam.position.z, -12e3, 12e3));
+  alt = world_.far ? cam.position.y - world_.far.hill(cam.position.x, cam.position.z) : cam.position.y - geo.hill(clamp(cam.position.x, -14e3, 12e3), clamp(cam.position.z, -12e3, 12e3));
   rise();
-  if (alt < 9000 || intro) {
+  if (world_.far) life.update(dt, { x: at_.x, y: at_.y, z: at_.z, speed, car: !!ride }, cam); // outside the map: no streets, no houses
+  else if (alt < 9000 || intro) {
     geo.need(at_.x - 320, at_.z - 320, at_.x + 320, at_.z + 320);
     city.update(at_.x, at_.z, cam, alt > 900 || Math.hypot(fv.x, fv.z) > 150, SR * 1.6);
     if (alt < 350) life.update(dt, { x: at_.x, y: at_.y, z: at_.z, speed, car: !!ride }, cam);
   }
   abdali.update(dt, at_, cam, time, alt);
+  taj.update(dt, at_, cam, alt);
+  civil.update(dt, at_, alt);
   lights.update(dt, at_, alt < 350);
   buses.update(dt, at_, cam, alt < 350 || !!buses.riding);
   if (alt >= 350 && !buses.riding) buses.hide();
@@ -307,22 +320,24 @@ function step(dt) {
   // the shadow box grows as we rise, so the whole view keeps its shadows
   const box = clamp(alt * 1.5, SR, low ? 500 : 1500), fw = flying ? 0 : 0.55 * (1 - ease(20, 200, alt)), sx = at_.x + Math.sin(yaw) * box * fw, sz = at_.z + Math.cos(yaw) * box * fw, grew = Math.abs(box / boxed - 1) > 0.08;
   if (grew) { boxed = box; Object.assign(sun.shadow.camera, { left: -box, right: box, top: box, bottom: -box, far: 220 + box * 2 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = 0.06 * Math.max(1, box / SR); }
-  const calm = alt < 60;
-  if (alt < 6000 && (city.changed || grew || (calm && tick++ % (oldLook ? 1 : quality.step.shade) === 0) || Math.hypot(sx - sun.target.position.x, sz - sun.target.position.z) > Math.max(4, box * 0.05))) {
+  // the still shadows stay until you are some metres further, the sun has moved or something changed. What moves gets its shadow more often
+  const calm = alt < 60, moved = Math.hypot(sx - sun.target.position.x, sz - sun.target.position.z) > Math.max(6, box * 0.06), turned = sunWas.distanceToSquared(sunDir) > 2e-6;
+  if (alt < 6000 && (city.changed || grew || moved || turned)) {
     sun.target.position.set(sx, geo.hill(sx, sz), sz);
-    sun.position.copy(sun.target.position).addScaledVector(sunDir, 110 + boxed);
-    renderer.shadowMap.needsUpdate = true;
+    sun.position.copy(sun.target.position).addScaledVector(sunDir, 110 + boxed); sunWas.copy(sunDir);
+    shadows.again(); renderer.shadowMap.needsUpdate = true;
     city.changed = false;
-  }
+  } else if (alt < 6000 && calm && tick++ % (oldLook ? 1 : quality.step.shade) === 0) renderer.shadowMap.needsUpdate = true;
 }
-let boxed = SR;
+let boxed = SR; const sunWas = new T.Vector3();
 const roofOf = (b) => (b.h > 4 ? b.h : (b.floors || 4) * 3.3 + 0.9) + 1.5, topOf = (b, x, z) => (b.id === undefined ? geo.foot(x, z) + roofOf(b) : geo.floorOf(b).top + 1.5); // the roof, as an absolute height
 // fog, near and far, and how much of the satellite picture shows, all from the height
 let mix = 0, all = 0;
 function rise() {
+  if (world_.far) { mix = all = 0; scene.fog.near = world_.far.near; scene.fog.far = world_.far.far; const n = clamp(alt * 0.03, 0.12, 2); if (Math.abs(n / cam.near - 1) > 0.05 || cam.far !== 22000) { cam.near = n; cam.far = 22000; cam.updateProjectionMatrix(); } ao.configuration.aoRadius = clamp(alt / 45, 1.8, 14); return; } // Petra, Wadi Rum: src/south
   mix = earth.ready ? ease(35, 170, alt) : 0;
   all = earth.ready ? ease(low ? 900 : 2600, low ? 1900 : 5200, alt) : 0;
-  scene.fog.near = FOG.near + alt * 5 * mix; scene.fog.far = FOG.far + alt * 30 * mix;
+  scene.fog.near = FOG.near + alt * 5 * mix; scene.fog.far = FOG.far * (quality.step.far ?? 1) + alt * 30 * mix;
   const n = clamp(alt * 0.03, 0.12, 60), fa = Math.max(9000, alt * 4);
   if (Math.abs(n / cam.near - 1) > 0.05 || cam.far !== fa) { cam.near = n; cam.far = fa; cam.updateProjectionMatrix(); }
   city.mats.wire.visible = alt < 90;
@@ -358,7 +373,7 @@ function paint(t) {
   if (mirror && (quality.step.mirror || lit !== time.name) && alt < 60 && !busy_()) { if (lit !== time.name) { lit = time.name; mirror.again(); } const o = air2 ? fp : pos; mirror.step(o.x, (air2 ? geo.foot(o.x, o.z) : pos.y) + 2.4, o.z, Math.min(0.1, Math.max(0, t - seen_))); } seen_ = t;
   city.occ.on = !NOCC && alt < 45 && all === 0;
   city.cull();
-  comp.render();
+  shadows.aim(cam); try { comp.render(); } finally { shadows.rest(); }
   city.occ.ask(ao.beautyRenderTarget, shot++);
 }
 let shot = 0, lit = '', seen_ = 0;
@@ -372,7 +387,7 @@ mute(!q.has('mute'));
 function hear(dt) {
   cam.getWorldDirection(ear);
   const e = geo.street(pos.x, pos.z), room = geo.rooms?.at(pos.x, pos.z) ?? null;
-  sound.update(dt, Object.assign(heard, { cam, dir: ear, alt, speed: air2 ? 0 : speed, air, hard: e.d < 0 || e.p < 0, room, ground: groundAt(geo, pos.x, pos.z, e, sound.place ?? room), night: time.name === 'night', cars: buses.near.length ? [...life.cars, ...buses.near] : life.cars, people: life.people, fly: air2 ? fv.length() : 0 }));
+  sound.update(dt, Object.assign(heard, { cam, dir: ear, alt, speed: air2 ? 0 : speed, air, hard: e.d < 0 || e.p < 0, room, ground: world_.far?.ground?.(pos.x, pos.z) ?? groundAt(geo, pos.x, pos.z, e, sound.place ?? room), night: time.name === 'night', cars: buses.near.length ? [...life.cars, ...buses.near] : life.cars, people: life.people, fly: air2 ? fv.length() : 0 }));
 }
 const tags = makeTags($('tags'), { geo, places, high: $('high') });
 // the last colour step: deeper shade that leans cool, sunlit parts that lean warm
@@ -384,7 +399,7 @@ const gradeP = new ShaderPass({
 });
 if (lite) lite.use(swap, gradeP); else comp.addPass(gradeP);
 const time = makeTime({ renderer, scene, earthScene: earth.scene, hdr, rot: skyRot, sun, hemi, sunDir, mats: city.mats, city, low, grade: gradeP.uniforms.tint });
-const NEXT = { gold: 'night', night: 'day', day: 'gold', drive: 'day' }, NAME = { gold: 'Sunset', night: 'Night', day: 'Day' }, setTime = (n) => { if (n === 'night' && !swap.uniforms.lights.value) (swap.uniforms.lights.value = tex('../earth/lights')).wrapS = swap.uniforms.lights.value.wrapT = T.ClampToEdgeWrapping; time.set(n); $('time').textContent = NAME[NEXT[n]]; buses.night = n === 'night' ? 1 : 0; };
+const NEXT = { gold: 'night', night: 'day', day: 'gold', drive: 'day' }, NAME = { gold: 'Sunset', night: 'Night', day: 'Day' }, setTime = (n) => { if (n === 'night' && !swap.uniforms.lights.value) (swap.uniforms.lights.value = tex('../earth/lights')).wrapS = swap.uniforms.lights.value.wrapT = T.ClampToEdgeWrapping; time.set(n); $('time').textContent = NAME[NEXT[n]]; buses.night = n === 'night' ? 1 : 0; time.told?.(n); };
 $('time').onclick = () => { setTime(NEXT[time.name]); $('time').blur(); };
 addEventListener('keydown', (e) => { if (e.code === 'KeyT' && !e.repeat && !e.ctrlKey && !e.metaKey) setTime(NEXT[time.name]); });
 setTime(NAME[q.get('time')] ? q.get('time') : 'gold');
@@ -411,11 +426,11 @@ function sunRays() {
 }
 if (!lite) for (const p of [new UnrealBloomPass(new T.Vector2(4, 4), 0.16, 0.6, 1.05), new OutputPass(), new SMAAPass(4, 4)]) comp.addPass(p);
 let pr = Math.min(devicePixelRatio, safe.light ? 1 : low ? 1.25 : 1.5);
-const quality = makeQuality((s) => { pr = Math.min(devicePixelRatio, safe.light ? 1 : s.sharp); if (s.ao) ao.setQualityMode(s.ao); size(); }, () => onScreen.toast('The game is slow here. In Settings, set Picture to Light', 'bad'));
+const quality = makeQuality((s) => { pr = Math.min(devicePixelRatio, safe.light ? 1 : s.sharp); if (s.ao) ao.setQualityMode(s.ao); city.draws(s.view, s.far, s.near); if (s.map && sun.shadow.mapSize.x !== s.map) { sun.shadow.mapSize.setScalar(s.map); shadows.again(); renderer.shadowMap.needsUpdate = true; } size(); }, () => onScreen.toast('The game is slow here. In Settings, set Picture to Light', 'bad'));
 { const a = $('picture'), b = $('showSpeed'), draw = () => { a.textContent = { auto: 'Automatic', best: 'Always best', light: 'Light' }[quality.pick]; b.textContent = quality.shows ? 'Hide' : 'Show'; }; if (phone) a.parentElement.hidden = true; a.onclick = () => { quality.next(); draw(); }; b.onclick = () => { quality.show(!quality.shows); draw(); }; draw(); }
 const size = () => { renderer.setPixelRatio(pr); comp.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); comp.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 68 : 55; cam.updateProjectionMatrix(); earth.size(innerWidth * pr, innerHeight * pr); glowMat.uniforms.px.value = innerHeight * pr; };
 addEventListener('resize', size);
-size();
+size(); quality.begin();
 const at = q.get('at')?.split(',').map(Number) ?? [places[0].x, places[0].z, places[0].yaw];
 await go(at[0], at[1], at[2] ?? 0);
 let hud = 0;
@@ -450,6 +465,7 @@ if (!lands && !q.has('at') && !q.has('x') && !matchMedia('(prefers-reduced-motio
 document.body.classList.add('ready');
 if (!low) setTimeout(() => earth.load(), lands ? 60000 : 6000); // on a phone they come when you fly or zoom out
 setTimeout(() => document.body.classList.add('quiet'), 25000);
-if (low) world_.tick.push(makeSweeper(scene)); // phones: what is no longer in the game leaves the graphics memory
-window.world = { mirror, abdali, designHero, get hold() { return world_.hold; }, set hold(v) { world_.hold = v; }, pose: world_.pose, tick: world_.tick, get lock() { return world_.lock; }, set lock(v) { world_.lock = v; if (v) distT = Math.min(distT, 3.6); }, get slow() { return world_.slow; }, set slow(v) { world_.slow = v; }, speedOf: () => speed, get move() { return move; }, get pace() { return world_.pace; }, set pace(v) { world_.pace = v; }, shift(dx, dz, f) { if (dx || dz) { const [x, z] = city.push(pos.x + dx, pos.z + dz, 0.36), g = geo.foot(x, z, pos.y); if (Math.abs(g - pos.y) < 0.55) { pos.x = x; pos.z = z; } } if (f !== undefined) face = f; }, lights, buses, busUI, each, get me() { return me; }, get act() { return act; }, base, low, setRide(v, d) { ride = v; seen = 9; if (d) distT = d; if (v) pitch = 0.16; }, get ride() { return ride; }, place(x, z, f) { pos.set(x, geo.foot(x, z), z); face = f; speed = 0; }, get dist() { return distT; }, get yaw() { return yaw; }, get face() { return face; }, get flying() { return air2; }, sound, hear, setTime, time, T, life, scene, cam, renderer, comp, sunRays, city, geo, pos, step, go, label, key, sun, fps: () => quality.fps, quality, look(y, p, d) { yaw = y; pitch = p; dist = distT = d ?? dist; }, earth, tags, paint, setFly, fp, get intro() { return intro; }, set intro(v) { intro = v; }, zoomTo(d) { dist = distT = d; }, get alt() { return alt; }, fly(v) { flying = v; me.visible = !v; } };
+{ const lift = moonlit(() => me, () => Math.min(1, Math.max(0, (1.9 - sun.intensity) / 0.9)) * (window.indoors ? 0.4 : 1)); each.push(lift); } // the player at night: src/city/moonlit.js
+world_.tick.push(makeSweeper(scene)); if (!low) world_.tick.push(makeTidy(scene, () => [abdali.group, taj.hall, civil.group].filter(Boolean))); // phones: what is no longer in the game leaves the graphics memory
+window.world = { shadows, get far() { return world_.far; }, set far(v) { world_.far = v; if (!v) { scene.fog.near = FOG.near; scene.fog.far = FOG.far; } }, mirror, abdali, taj, civil, designHero, get hold() { return world_.hold; }, set hold(v) { world_.hold = v; }, pose: world_.pose, tick: world_.tick, get lock() { return world_.lock; }, set lock(v) { world_.lock = v; if (v) distT = Math.min(distT, 3.6); }, get slow() { return world_.slow; }, set slow(v) { world_.slow = v; }, speedOf: () => speed, stick: st, get move() { return move; }, get pace() { return world_.pace; }, set pace(v) { world_.pace = v; }, shift(dx, dz, f) { if (dx || dz) { const [x, z] = city.push(pos.x + dx, pos.z + dz, 0.36), g = geo.foot(x, z, pos.y); if (Math.abs(g - pos.y) < 0.55) { pos.x = x; pos.z = z; } } if (f !== undefined) face = f; }, lights, buses, busUI, each, get me() { return me; }, get act() { return act; }, base, low, setRide(v, d) { ride = v; seen = 9; if (d) distT = d; if (v) pitch = 0.16; }, get ride() { return ride; }, place(x, z, f) { pos.set(x, geo.foot(x, z), z); face = f; speed = 0; }, get dist() { return distT; }, get yaw() { return yaw; }, get face() { return face; }, get flying() { return air2; }, sound, hear, setTime, time, T, life, scene, cam, renderer, comp, sunRays, city, geo, pos, step, go, label, key, sun, fps: () => quality.fps, quality, look(y, p, d) { yaw = y; pitch = p; dist = distT = d ?? dist; }, earth, tags, paint, setFly, fp, get intro() { return intro; }, set intro(v) { intro = v; }, zoomTo(d) { dist = distT = d; }, get alt() { return alt; }, fly(v) { flying = v; me.visible = !v; } };
 if (!window.stopLoop) requestAnimationFrame(frame);

@@ -2,6 +2,7 @@
 //   npm run voices             what is made, what is missing, how many characters it would use. Costs nothing.
 //   npm run voices find        finds matching voices for everyone, writes .cache/voices.html to listen to. Costs nothing.
 //   npm run voices make        records every line that is new or changed, for everyone who has a voiceId
+//   npm run voices put <folder>  takes in recordings made on the ElevenLabs site: one <id>.mp3 per line (44.1 kHz, 64 kbps)
 //   npm run voices make raneem abu-laith      only these people
 // The key: ELEVENLABS_API_KEY in game/.env or in Replit's Secrets. Never in a file that goes to GitHub (.env is ignored by git).
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import { recordings, moreRecordings } from '../src/story/flat.js'; // the talks 
 
 const at = (p) => fileURLToPath(new URL('../' + p, import.meta.url)), json = (p) => JSON.parse(fs.readFileSync(at(p), 'utf8'));
 // a line with arF is recorded twice: for a man and for a woman player
-const lines = [...json('content/voice-lines.json'), ...json('content/gang-lines.json'), ...json('content/opening-lines.json'), ...json('content/story-lines.json')].flatMap((l) => (l.arF ? [l, { ...l, id: `${l.id}-f`, ar: l.arF }] : [l])).concat(recordings(json('content/talks.json')), moreRecordings(json('content/more.json'))), cast = json('content/voice-cast.json'), out = at('public/voice/'), API = process.env.VOICE_API ?? 'https://api.elevenlabs.io';
+const lines = [...json('content/voice-lines.json'), ...json('content/gang-lines.json'), ...json('content/opening-lines.json'), ...json('content/story-lines.json'), ...json('content/papers-lines.json'), ...json('content/alive-lines.json'), ...json('content/civil-lines.json'), ...json('content/south-lines.json'), ...json('content/south-films.json')].flatMap((l) => (l.arF ? [l, { ...l, id: `${l.id}-f`, ar: l.arF }] : [l])).concat(recordings(json('content/talks.json')), moreRecordings(json('content/more.json'))), cast = json('content/voice-cast.json'), out = at('public/voice/'), API = process.env.VOICE_API ?? 'https://api.elevenlabs.io';
 const [cmd = 'check', ...only] = process.argv.slice(2), key = process.env.ELEVENLABS_API_KEY;
 const made = fs.existsSync(out + 'list.json') ? JSON.parse(fs.readFileSync(out + 'list.json', 'utf8')) : {};
 // content/say.json (made by tools/harakat.mjs) holds each line with full harakat; used only while the line's words are unchanged
@@ -32,7 +33,7 @@ async function call(path, body) {
 
 const strangers = lines.filter((l) => !cast.people[speaker(l)]);
 if (strangers.length) { console.error('Not in voice-cast.json:', strangers.map((l) => l.id).join(', ')); process.exit(1); }
-const unknown = only.filter((w) => !cast.people[w]);
+const unknown = cmd === 'put' ? [] : only.filter((w) => !cast.people[w]);
 if (unknown.length) { console.error('No such person:', unknown.join(', ')); process.exit(1); }
 const mine = lines.filter((l) => !only.length || only.includes(speaker(l)));
 const todo = mine.filter((l) => cast.people[speaker(l)].voiceId && !current(l));
@@ -66,10 +67,16 @@ if (cmd === 'check') {
   const queue = [...todo], failed = [];
   await Promise.all([1, 2, 3].map(async () => { for (let l; (l = queue.shift()); ) try {
     const p = cast.people[speaker(l)];
-    const r = await call(`/v1/text-to-speech/${p.voiceId}?output_format=mp3_44100_64`, { text: words(l), model_id: cast.model, language_code: 'ar', voice_settings: { stability: p.stability, similarity_boost: 0.8, speed: p.speed } });
+    const r = await call(`/v1/text-to-speech/${p.voiceId}?output_format=mp3_44100_64`, { text: words(l), model_id: cast.model, language_code: l.lang ?? 'ar', voice_settings: { stability: p.stability, similarity_boost: 0.8, speed: p.speed } });
     fs.writeFileSync(`${out}${l.id}.mp3`, Buffer.from(await r.arrayBuffer()));
     made[l.id] = mark(l); fs.writeFileSync(out + 'list.json', JSON.stringify(made, null, 1)); // saved after each one, so a stop costs nothing twice
     console.log('ok', l.id);
   } catch (e) { failed.push(l.id); console.error('failed', l.id, e.message); } }));
   if (failed.length) { console.log(`${failed.length} failed. Run make again: it only records what is missing.`); process.exitCode = 1; }
-} else { console.error('Use: check, find or make'); process.exit(1); }
+} else if (cmd === 'put') {
+  const from = only[0], ids = new Map(lines.map((l) => [l.id, l])), files = fs.readdirSync(from).filter((f) => f.endsWith('.mp3')), odd = files.filter((f) => !ids.has(f.slice(0, -4)));
+  if (odd.length) { console.error('No such line:', odd.join(', ')); process.exit(1); }
+  for (const f of files) { fs.copyFileSync(`${from}/${f}`, out + f); made[f.slice(0, -4)] = mark(ids.get(f.slice(0, -4))); }
+  fs.writeFileSync(out + 'list.json', JSON.stringify(made, null, 1));
+  console.log(`${files.length} recordings put in the game.`);
+} else { console.error('Use: check, find, make or put'); process.exit(1); }

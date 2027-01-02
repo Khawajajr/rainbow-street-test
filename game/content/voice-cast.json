@@ -32,7 +32,7 @@
    "stability": 0.35
   },
   "um-khaled": {
-   "voiceId": "b22jR2kBn93F4upNzDCj",
+   "voiceId": "JdUXbUr6seO106J4qTWR",
    "sex": "female",
    "age": "old",
    "sound": "Slow, soft, bossy in a loving way",
@@ -375,6 +375,736 @@
    "pitch": 1,
    "speed": 1.03,
    "stability": 0.45
+  },
+  "clerk": {
+   "voiceId": "g3YpdjT1OTh9cunaumJs",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Window 3: dry, correct, and moved when she reads the old record",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.55
+  },
+  "idclerk": {
+   "voiceId": "gwVRzcksicUe9ufoOP4i",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Window 4: bored, then friendly",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.5
+  },
+  "manager": {
+   "voiceId": "uy0zyAjP5B3MD4nsjeuF",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "The manager: deep, important, slow",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 0.95,
+   "stability": 0.5
+  },
+  "guard": {
+   "voiceId": "G1S5GeMHqTltMO57mRYa",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "The guard at the door: short and firm",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.5
+  },
+  "copier": {
+   "voiceId": "ir4AMoF6bJOiiv5tgHOC",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "The copy man: has seen everything",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.45
+  },
+  "cashier": {
+   "voiceId": "RhkmjdYNclPeICB0YEQi",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Window 8: counts while he speaks",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.55
+  },
+  "formman": {
+   "voiceId": "NeokBGcPJaElDOj380Qt",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Fills in forms for 1 JD: proud of his handwriting",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 0.97,
+   "stability": 0.5
+  },
+  "desk": {
+   "voiceId": "FnSj9r603TYq832asRP0",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Information: polite for the hundredth time today",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.03,
+   "stability": 0.5
+  },
+  "crowd": {
+   "voiceId": "pIPrJAPlpTZzoh1Pzjgr",
+   "sex": "male",
+   "age": "young",
+   "sound": "Somebody in the line, angry",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.05,
+   "stability": 0.35
+  },
+  "musaharati": {
+   "voiceId": "8sSDN08XkFeN2zqNwCZk",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Calls slowly and far through the empty street",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 0.88,
+   "stability": 0.4
+  },
+  "groom-mother": {
+   "voiceId": "9PfjTmxnWpKz0dwWbaa1",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Very happy, loud, welcomes everybody",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.05,
+   "stability": 0.3
+  },
+  "groom-uncle": {
+   "voiceId": "bJ9NjytdzbUo4Vxy5pI5",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Laughing, out of breath from dancing",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.05,
+   "stability": 0.35
+  },
+  "teaman": {
+   "voiceId": "72PPWWS4B2mRGt6BeI4T",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "The tea man: cheerful, sells to everybody",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.45
+  },
+  "office-auntie": {
+   "voiceId": "ZNWTizjpq2mvJDByKqIR",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "An auntie on the bench: curious, soft, wants to marry you off",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 0.97,
+   "stability": 0.4
+  },
+  "thermos-man": {
+   "voiceId": "uSI0CC9d3MghPxdctx1c",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Has waited for years and is at peace with it",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 0.9,
+   "stability": 0.55
+  },
+  "crowd-woman": {
+   "voiceId": "rFDdsCQRZCUL8cPOWtnP",
+   "sex": "female",
+   "age": "young",
+   "sound": "A woman in the line who has had enough",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.05,
+   "stability": 0.35
+  },
+  "lost-tourist": {
+   "voiceId": "W75yYXvDAVxC3nznzfx1",
+   "sex": "male",
+   "age": "young",
+   "sound": "A polite, lost foreigner. Speaks English",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.02,
+   "stability": 0.45
+  },
+  "birthclerk": {
+   "voiceId": "adbALhARj5EJRv8vQPw1",
+   "sex": "female",
+   "age": "young",
+   "sound": "Window 2, births and marriages: kind, quick",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.5
+  },
+  "passclerk": {
+   "voiceId": "dtZya8QgrkOnEbmiQOmI",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Window 6, passports: calm, a little proud",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.5
+  },
+  "secretary": {
+   "voiceId": "0Pvzd85R50ZkRIxrIU5U",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Behind the manager's door: has said this a hundred times",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.5
+  },
+  "accountant": {
+   "voiceId": "PLazKXHwzvmGjTjSOCTF",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Behind the accounts door: on a break",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.5
+  },
+  "abu-abed": {
+   "voiceId": "vRVc2UEclSTO2Z2n6vY5",
+   "sex": "male",
+   "age": "old",
+   "sound": "The archive: retired, still comes every day, warm",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 0.95,
+   "stability": 0.5
+  },
+  "crowd-man": {
+   "voiceId": "t4n4r9LO2NYMx9jakNvK",
+   "sex": "male",
+   "age": "young",
+   "sound": "A man in the line, in a hurry",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1.05,
+   "stability": 0.45
+  },
+  "crowd-mother": {
+   "voiceId": "2zZ1oe9n1ydzKsKbR0A5",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "A mother in the line, sweet and cunning",
+   "find": [
+    "jordanian",
+    "palestinian",
+    "levantine",
+    "syrian"
+   ],
+   "pitch": 1,
+   "speed": 1,
+   "stability": 0.45
+  },
+  "so-ticket": {
+   "voiceId": "1aK0EJ6pJ8Hdt7X3YPey",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-ticket-petra": {
+   "voiceId": "pnJvYcvEsbW4fHpTq62L",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-ticket-rum": {
+   "voiceId": "zmswyGw5Rf9gPo4VJjfA",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-odeh": {
+   "voiceId": "uO7sOyy0Omg6YV6Jfwcd",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-sanad": {
+   "voiceId": "ckaeRWMtCV0u0pUT3wX1",
+   "sex": "female",
+   "age": "old",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 0.95,
+   "stability": 0.5
+  },
+  "so-sultan": {
+   "voiceId": "TEHL555vDxKJtOLHqlwk",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-nayef": {
+   "voiceId": "0PoIgBRx1eKwLl12q7XZ",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-hala": {
+   "voiceId": "iIIMrkfGuAyFOZsShpgf",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-khalaf": {
+   "voiceId": "ipJvsIVqDne9YXl6Gmvm",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-thamer": {
+   "voiceId": "uBcxFSB39tJCuUrz0uiF",
+   "sex": "male",
+   "age": "old",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 0.95,
+   "stability": 0.5
+  },
+  "so-zayed": {
+   "voiceId": "9hyuOyqhWzqw6x9yjVEc",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-awwad": {
+   "voiceId": "gVuTJKaZArNbrgGfcWvg",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 0.95,
+   "stability": 0.5
+  },
+  "so-hamad": {
+   "voiceId": "n4Wrd4DRqduiOixKpGHt",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-lamees": {
+   "voiceId": "vWus43P8xcw7Anf7Y4Hk",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-ayed": {
+   "voiceId": "j2SmAsUegz7ncz4AXe6D",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-rashid": {
+   "voiceId": "QwGrlAV1j4sW7N8Qpjzc",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-mutlaq": {
+   "voiceId": "XxjTUkyRExytxt2O0zur",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-emma": {
+   "voiceId": "GG5irvlPHX1wHJzYUMBK",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-marco": {
+   "voiceId": "bIHbv24MWmeRgasZH58o",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-jack": {
+   "voiceId": "IKne3meq5aSn9XLyUdCD",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-fawwaz": {
+   "voiceId": "HTa3O9G0JFDrJougVHOv",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-dahham": {
+   "voiceId": "HTa3O9G0JFDrJougVHOv",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Petra and Wadi Rum",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-sami": {
+   "voiceId": "7mLtkQsi2wugYsAucgv1",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Dead Sea",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-abeer": {
+   "voiceId": "QvXRyTVruDk3WJIi0g4b",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Dead Sea",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-rania": {
+   "voiceId": "brtiSvnurnJNVsq4iW0N",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Dead Sea",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-nidal": {
+   "voiceId": "CCtl3rOjM7VPGkJovnGg",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Dead Sea",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-tareq": {
+   "voiceId": "XMcpmdPKURpwXwAUbmFH",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Dead Sea",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-nora": {
+   "voiceId": "AHbaqQt1RVWdzjGu18Q4",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "Dead Sea",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-hatem": {
+   "voiceId": "HTa3O9G0JFDrJougVHOv",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Dead Sea: the same voice as the men who offer the other films",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-rawi": {
+   "voiceId": "jwt5xPZ5yCO91NfG7XaW",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "Dead Sea: the narrator of the film",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-bahri": {
+   "voiceId": "HTa3O9G0JFDrJougVHOv",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "the guide, the same voice in every place",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-majed": {
+   "voiceId": "dc55SsYt12SBe3maBdll",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "aqaba",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-rashed": {
+   "voiceId": "8T8FEpYLZ3BszjXeQQLY",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "aqaba",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-karam": {
+   "voiceId": "B70WQGGDZ4kBeOHIQffo",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "aqaba",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-hanaa": {
+   "voiceId": "XqBsupHsDWDlQoYIcsuE",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "aqaba",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-tala": {
+   "voiceId": "uuOZnHuMhFqb1pTfe3gY",
+   "sex": "female",
+   "age": "middle_aged",
+   "sound": "aqaba",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
+  },
+  "so-lucas": {
+   "voiceId": "mkZkfEyCWWOXUMPEZUcH",
+   "sex": "male",
+   "age": "middle_aged",
+   "sound": "aqaba",
+   "find": [],
+   "pitch": 1,
+   "speed": 1.0,
+   "stability": 0.5
   }
  }
 }
